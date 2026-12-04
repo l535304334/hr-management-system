@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company.hrmanagementsystem.mapper.BindRequestMapper">
+    <resultMap id="BaseResultMap" type="com.company.hrmanagementsystem.entity.BindRequest">
+        <id column="id" property="id" />
+        <result column="employee_id" property="employeeId" />
+        <result column="user_id" property="userId" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="approve_time" property="approveTime" />
+        <result column="emp_name" property="employeeName" />
+        <result column="sys_username" property="username" />
+    </resultMap>
+
+    <select id="selectAllWithDetails" resultMap="BaseResultMap">
+        SELECT br.id, br.employee_id, br.user_id, br.status, br.create_time, br.approve_time,
+               e.name AS emp_name, u.username AS sys_username
+        FROM bind_request br
+        LEFT JOIN employee e ON br.employee_id = e.id
+        LEFT JOIN sys_user u ON br.user_id = u.id
+        ORDER BY br.create_time DESC
+    </select>
+</mapper>

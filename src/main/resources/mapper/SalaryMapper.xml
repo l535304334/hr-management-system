@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company.hrmanagementsystem.mapper.SalaryMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.company.hrmanagementsystem.entity.Salary">
+        <id column="id" property="id" />
+        <result column="emp_id" property="empId" />
+        <result column="salary_month" property="salaryMonth" />
+        <result column="basic_salary" property="basicSalary" />
+        <result column="bonus" property="bonus" />
+        <result column="deduction" property="deduction" />
+        <result column="net_salary" property="netSalary" />
+        <result column="pay_time" property="payTime" />
+        <result column="remark" property="remark" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, emp_id, salary_month, basic_salary, bonus, deduction, net_salary, pay_time, remark, create_time
+    </sql>
+
+</mapper>

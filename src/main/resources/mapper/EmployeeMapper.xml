@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company.hrmanagementsystem.mapper.EmployeeMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.company.hrmanagementsystem.entity.Employee">
+        <id column="id" property="id" />
+        <result column="emp_no" property="empNo" />
+        <result column="name" property="name" />
+        <result column="gender" property="gender" />
+        <result column="birthday" property="birthday" />
+        <result column="id_card" property="idCard" />
+        <result column="phone" property="phone" />
+        <result column="email" property="email" />
+        <result column="address" property="address" />
+        <result column="dept_id" property="deptId" />
+        <result column="position" property="position" />
+        <result column="entry_date" property="entryDate" />
+        <result column="leave_date" property="leaveDate" />
+        <result column="status" property="status" />
+        <result column="user_id" property="userId" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- 关联查询映射结果（包含部门名称） -->
+    <resultMap id="EmployeeWithDeptResultMap" type="com.company.hrmanagementsystem.entity.Employee">
+        <id column="id" property="id" />
+        <result column="emp_no" property="empNo" />
+        <result column="name" property="name" />
+        <result column="gender" property="gender" />
+        <result column="birthday" property="birthday" />
+        <result column="id_card" property="idCard" />
+        <result column="phone" property="phone" />
+        <result column="email" property="email" />
+        <result column="address" property="address" />
+        <result column="dept_id" property="deptId" />
+        <result column="position" property="position" />
+        <result column="entry_date" property="entryDate" />
+        <result column="leave_date" property="leaveDate" />
+        <result column="status" property="status" />
+        <result column="user_id" property="userId" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="dept_name" property="deptName" />
+        <result column="username" property="username" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, emp_no, name, gender, birthday, id_card, phone, email, address, dept_id, position, entry_date, leave_date, status, user_id, create_time, update_time
+    </sql>
+
+    <!-- 关联查询结果列（包含部门名称） -->
+    <sql id="EmployeeWithDept_Column_List">
+        e.id, e.emp_no, e.name, e.gender, e.birthday, e.id_card, e.phone, e.email, e.address, e.dept_id, e.position, e.entry_date, e.leave_date, e.status, e.user_id, e.create_time, e.update_time, d.dept_name
+    </sql>
+
+    <!-- 分页查询员工列表（关联部门 + 系统用户） -->
+    <select id="selectEmployeePage" resultMap="EmployeeWithDeptResultMap">
+        SELECT e.*, d.dept_name, u.username
+        FROM employee e
+        LEFT JOIN department d ON e.dept_id = d.id
+        LEFT JOIN sys_user u ON e.user_id = u.id
+        <where>
+            <if test="name != null and name != ''">
+                AND e.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="phone != null and phone != ''">
+                AND e.phone LIKE CONCAT('%', #{phone}, '%')
+            </if>
+            <if test="deptId != null">
+                AND e.dept_id = #{deptId}
+            </if>
+        </where>
+        ORDER BY e.create_time DESC
+    </select>
+
+</mapper>
