@@ -54,7 +54,11 @@ public class SecurityConfig {
                     org.springframework.web.cors.CorsConfiguration config =
                             new org.springframework.web.cors.CorsConfiguration();
 
-                    config.setAllowedOriginPatterns(java.util.List.of("*"));
+                    config.setAllowedOriginPatterns(java.util.List.of(
+                            "http://localhost:3000",
+                            "http://127.0.0.1:3000",
+                            "http://localhost:5173",
+                            "http://127.0.0.1:5173"));
                     config.setAllowedMethods(java.util.List.of("*"));
                     config.setAllowedHeaders(java.util.List.of("*"));
                     config.setAllowCredentials(true);

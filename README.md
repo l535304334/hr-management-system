@@ -46,15 +46,13 @@ hr-management-frontend/  # Vue 3 前端
 
 ### 1. 准备数据库
 
-项目**未附带建表 SQL**。请先创建数据库（默认库名 `hr_management_system`，字符集 `utf8mb4`），并依照 `entity/` 与 `mapper/*.xml` 中的字段自行建表。
+项目提供参考建表脚本 [docs/sql/schema.sql](docs/sql/schema.sql)（根据实体与 Mapper 整理，未在原开发库执行验证）。首次部署：
 
-```sql
-CREATE DATABASE IF NOT EXISTS hr_management_system
-  DEFAULT CHARACTER SET utf8mb4
-  DEFAULT COLLATE utf8mb4_general_ci;
+```bash
+mysql -u root -p < docs/sql/schema.sql
 ```
 
-> 不提供 SQL 是因为原工程中没有建表脚本，避免臆造表结构。需要完整表结构时，请从你本地正在运行的数据库中导出。
+脚本会创建 `hr_management_system` 数据库与 11 张表。若你的库名或字段不同，请按实际环境调整；不要在生产库直接执行未验证脚本。
 
 ### 2. 配置后端
 
@@ -117,14 +115,15 @@ npm run build
 - `JwtUtil` **不再提供默认密钥**：启动时必须通过 `jwt.secret` / `JWT_SECRET` 提供至少 32 字节的密钥，否则应用会拒绝启动。
 - 演示账号 `admin` / `password` 仅用于本地测试，部署前必须修改。
 - 认证使用 `Authorization: Bearer <JWT>`，不依赖 Cookie，因此关闭 CSRF 是刻意的无状态设计；`/stats/**` 已改为需要认证。
-- CORS 仍允许任意来源，便于前后端分离调试；生产环境需要收紧为明确的前端域名。
-- 项目没有建表 SQL，也没有数据库初始化迁移；这是本仓库的已知缺口，README 不虚构脚本。
+- CORS 仅允许本地开发前端来源（`localhost:3000`、`127.0.0.1:3000`、`localhost:5173`、`127.0.0.1:5173`）；生产环境需在 `SecurityConfig` 中改为明确域名。
+- `docs/sql/schema.sql` 为参考建表脚本，根据实体与 Mapper 整理，未在原开发库执行验证；上线前请在隔离库验证。
 - `.env`、真实 `application*.yml`、日志与构建产物均不入库。
 
 ## 本次治理（2026-12-09）
 
 - 恢复此前被过度剔除的文件：`mvnw`、`mvnw.cmd`、`.mvn/wrapper/maven-wrapper.properties`、`hr-management-frontend/README.md`、`EmployeeControllerTest.java`。
 - 新增 `README.md`、`application-example.yml`、`application-test-example.yml`；恢复测试种子 `init-test-data.sql`。
-- `TestController` 增加 `@Profile("dev")`；`JwtUtil` 移除弱默认密钥并增加启动校验；`/stats/**` 改为需要认证。
+- `TestController` 增加 `@Profile("dev")`；`JwtUtil` 移除弱默认密钥并增加启动校验；`/stats/**` 改为需要认证；CORS 收紧到本地开发来源。
+- 新增 `docs/sql/schema.sql` 参考建表脚本（未在原库执行验证）。
 - 前端 `vite` 对齐到 `^6.4.6`，与 `vitest@4` 的 peer 要求一致；5 个前端测试与生产构建通过。
 - 后端 `mvn compile` 通过；数据库相关测试因本机未启动 MySQL 未执行。
