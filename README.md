@@ -100,6 +100,8 @@ cp src/test/resources/application-test-example.yml src/test/resources/applicatio
 
 测试会通过 `src/test/resources/sql/init-test-data.sql` 初始化演示账号（`admin` / `password`）与基础数据。
 
+> 2026-12-09 在隔离 MySQL 8.0.42 上执行 `docs/sql/schema.sql` 与测试种子，后端 **13 个测试全部通过**；演示账号 `admin` / `password` 可正常登录。
+
 ### 前端
 
 ```bash
