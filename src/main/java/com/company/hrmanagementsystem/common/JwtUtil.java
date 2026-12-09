@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -19,9 +20,9 @@ import java.util.List;
 public class JwtUtil {
 
     /**
-     * JWT密钥
+     * JWT密钥。必须通过 jwt.secret / JWT_SECRET 提供，不再提供弱默认值。
      */
-    @Value("${jwt.secret:hrmanagement1234567890abcdefghijklmnopqrstuvwxyz}")
+    @Value("${jwt.secret:}")
     private String secret;
 
     /**
@@ -35,6 +36,17 @@ public class JwtUtil {
      */
     @Value("${jwt.refresh-expiration:2592000000}")
     private Long refreshExpiration;
+
+    /**
+     * 启动时校验密钥，避免使用空值或过短的弱密钥。
+     */
+    @PostConstruct
+    void validateSecret() {
+        if (secret == null || secret.isBlank() || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException(
+                    "jwt.secret is required and must be at least 32 bytes; set JWT_SECRET or jwt.secret.");
+        }
+    }
 
     /**
      * 获取密钥对象

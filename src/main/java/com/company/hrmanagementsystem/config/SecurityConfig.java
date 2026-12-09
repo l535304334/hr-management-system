@@ -65,13 +65,13 @@ public class SecurityConfig {
                     source.registerCorsConfiguration("/**", config);
                     return config;
                 }))
+                // 认证使用 Authorization: Bearer <JWT>，不依赖 Cookie，因此关闭 CSRF 是刻意选择。
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/user/login", "/user/refresh", "/user/register", "/favicon.ico").permitAll()
                         .requestMatchers("/test/**").permitAll()
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/api-docs/**", "/v3/api-docs/**", "/webjars/**").permitAll()
-                        .requestMatchers("/stats/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter(),

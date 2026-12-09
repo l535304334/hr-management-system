@@ -1,0 +1,30 @@
+# 应用配置示例
+# 复制为 src/main/resources/application.yml 后按本机环境填写。
+# 真实的 application.yml 已被 .gitignore 排除，不会进入版本库。
+server:
+  port: 8080
+  servlet:
+    context-path: /hr
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/hr_management_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.company.hrmanagementsystem.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# JWT 使用 JwtUtil 中的开发默认值；部署到可访问环境前必须通过环境变量覆盖。
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 604800000
+  refresh-expiration: 2592000000

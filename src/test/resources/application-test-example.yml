@@ -1,0 +1,28 @@
+# 测试配置示例
+# 复制为 src/test/resources/application-test.yml 后填写本机数据库口令。
+# 真实的 application-test.yml 已被 .gitignore 排除，不会进入版本库。
+server:
+  port: 8080
+  servlet:
+    context-path: /hr
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/hr_management_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.company.hrmanagementsystem.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# 测试环境也必须提供不少于 32 字节的 JWT 密钥，禁止使用代码内默认值。
+jwt:
+  secret: ${JWT_SECRET}

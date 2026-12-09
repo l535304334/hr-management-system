@@ -1,5 +1,6 @@
 package com.company.hrmanagementsystem.controller;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,6 +10,11 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 本地开发调试端点。
+ * 仅在 dev profile 下注册，避免在生产环境暴露口令哈希比对/生成能力。
+ */
+@Profile("dev")
 @RestController
 @RequestMapping("/test")
 public class TestController {
