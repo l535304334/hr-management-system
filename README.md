@@ -13,6 +13,24 @@
 | 前端 | Vue 3.4、Element Plus 2.6、Pinia、Vue Router、ECharts、Vite 6.4 |
 | 测试 | JUnit 5 + MockMvc、Vitest 4 + Vue Test Utils |
 
+## 系统架构
+
+```text
+Vue 3 SPA (Vite, :3000) ──/hr 代理──▶ Spring Boot (:8080/hr)
+                                          │
+                            Spring Security + JwtAuthenticationFilter
+                                          │
+                              Controller → Service → Mapper
+                                          │
+                                    MyBatis-Plus
+                                          │
+                                      MySQL 8.0
+```
+
+- 前后端分离：前端开发期由 Vite 将 `/hr` 代理到后端 `8080`，生产环境需自行配置反向代理。
+- 后端为无状态 JWT 鉴权：登录接口签发 Bearer Token，`JwtAuthenticationFilter` 在 Security 过滤链中校验。
+- 实体（`entity`）、Mapper 接口（`mapper`）与 XML（`resources/mapper`）一一对应，共 11 张业务表。
+
 ## 功能模块
 
 - 员工档案、部门树、合同管理
@@ -46,13 +64,13 @@ hr-management-frontend/  # Vue 3 前端
 
 ### 1. 准备数据库
 
-项目提供参考建表脚本 [docs/sql/schema.sql](docs/sql/schema.sql)（根据实体与 Mapper 整理，未在原开发库执行验证）。首次部署：
+项目提供参考建表脚本 [docs/sql/schema.sql](docs/sql/schema.sql)（根据实体与 Mapper 整理，2026-12-09 已在隔离 MySQL 8.0.42 上执行验证，未在原开发库执行）。首次部署：
 
 ```bash
 mysql -u root -p < docs/sql/schema.sql
 ```
 
-脚本会创建 `hr_management_system` 数据库与 11 张表。若你的库名或字段不同，请按实际环境调整；不要在生产库直接执行未验证脚本。
+脚本会创建 `hr_management_system` 数据库与 11 张表。若你的库名或字段不同，请按实际环境调整；请勿直接在生产库执行。
 
 ### 2. 配置后端
 
@@ -118,7 +136,7 @@ npm run build
 - 演示账号 `admin` / `password` 仅用于本地测试，部署前必须修改。
 - 认证使用 `Authorization: Bearer <JWT>`，不依赖 Cookie，因此关闭 CSRF 是刻意的无状态设计；`/stats/**` 已改为需要认证。
 - CORS 仅允许本地开发前端来源（`localhost:3000`、`127.0.0.1:3000`、`localhost:5173`、`127.0.0.1:5173`）；生产环境需在 `SecurityConfig` 中改为明确域名。
-- `docs/sql/schema.sql` 为参考建表脚本，根据实体与 Mapper 整理，未在原开发库执行验证；上线前请在隔离库验证。
+- `docs/sql/schema.sql` 为参考建表脚本，已在隔离 MySQL 8.0.42 上执行验证，未在原开发库执行；上线前仍建议在自有隔离库复核。
 - `.env`、真实 `application*.yml`、日志与构建产物均不入库。
 
 ## 本次治理（2026-12-09）
@@ -126,6 +144,10 @@ npm run build
 - 恢复此前被过度剔除的文件：`mvnw`、`mvnw.cmd`、`.mvn/wrapper/maven-wrapper.properties`、`hr-management-frontend/README.md`、`EmployeeControllerTest.java`。
 - 新增 `README.md`、`application-example.yml`、`application-test-example.yml`；恢复测试种子 `init-test-data.sql`。
 - `TestController` 增加 `@Profile("dev")`；`JwtUtil` 移除弱默认密钥并增加启动校验；`/stats/**` 改为需要认证；CORS 收紧到本地开发来源。
-- 新增 `docs/sql/schema.sql` 参考建表脚本（未在原库执行验证）。
+- 新增 `docs/sql/schema.sql` 参考建表脚本，并在隔离 MySQL 8.0.42 上执行验证。
 - 前端 `vite` 对齐到 `^6.4.6`，与 `vitest@4` 的 peer 要求一致；5 个前端测试与生产构建通过。
-- 后端 `mvn compile` 通过；数据库相关测试因本机未启动 MySQL 未执行。
+- 后端在隔离 MySQL 8.0.42 上启动成功，`/hr` 登录、`/stats/**` 鉴权与基础 CRUD 验证通过，**13 个测试全部通过**。
+
+## 许可证
+
+本仓库暂未提供 `LICENSE` 文件，默认保留所有权利（All Rights Reserved）。未经作者许可，不得复制、分发或用于商业用途；许可证策略待作者最终确认。
