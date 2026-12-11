@@ -2,7 +2,7 @@
 
 基于 Spring Boot + MyBatis-Plus + Vue 3 / Element Plus 的人事管理系统，覆盖员工、部门、合同、考勤、请假、薪资、用户与角色、统计看板等模块。前后端分离，JWT 鉴权。
 
-> 本仓库为私有项目，用于课程实践与个人开发，不含真实生产数据或凭据。
+> 本仓库用于课程实践与个人开发，不含真实生产数据或凭据。
 
 ## 项目背景
 
@@ -162,3 +162,5 @@ npm run build
 ## 许可证
 
 本仓库暂未提供 `LICENSE` 文件，默认保留所有权利（All Rights Reserved）。未经作者许可，不得复制、分发或用于商业用途；许可证策略待作者最终确认。
+
+第三方组件的许可与版权声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
